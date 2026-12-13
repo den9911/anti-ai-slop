@@ -14,3 +14,5 @@ Before proposing a change:
 For a new evidence record, pin the source commit, path and lines; include English and Russian findings and limitations. A reproduced defect needs a real failing baseline; do not mark a candidate as passing without running it. Run `python3 -m unittest discover -s scripts -p "test_*.py"` as well as the repository validator.
 
 Do not import third-party article passages, fabricated citations, AI-detection promises or instructions to falsify authorship. Confirm the repository's licensing status before distributing modified copies.
+
+For source or supplemental-document changes, follow the [source refresh policy](skills/anti-ai-slop/references/sources.md). Review the changed material against the previous revision, record affected rules and source dates, and keep both language versions and evaluation cases synchronized. A source change alone is not evidence that a rule improves model behavior.

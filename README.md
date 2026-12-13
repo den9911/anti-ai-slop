@@ -114,7 +114,7 @@ Baseline → Propose → Probe → Accept → Record evidence
 | 5 public repositories | Selected files inspected at pinned commits |
 | 11 bilingual records | Observations, counterexamples and one reproduced defect |
 | 9 review rules | Conditional guidance, not automatic rewrites |
-| 20 evaluation scenarios | Defined for manual model comparisons; not yet executed |
+| 24 evaluation scenarios | Defined for manual model comparisons; not yet executed |
 
 In Harness², a valid JSON value with the wrong shape could break resume checks. A minimal patch was verified in isolation against a failing baseline. Upstream was not modified; the full upstream suite and model A/B evaluations remain unrun.
 
@@ -142,6 +142,8 @@ python3 scripts/check_repository.py --package
 Requires Python 3.10+. CI validates the repository, tests the metadata validator and builds `dist/skill.zip`. These checks do not establish model quality. See [behavioral evaluations](evals/README.md).
 
 ## Sources and scope
+
+If upstream documentation changes, follow the [source precedence and refresh policy](skills/anti-ai-slop/references/sources.md): check version-matched official documentation and pinned evidence, compare changes, synchronize both languages and validate a reviewed update. The installed skill does not update itself automatically.
 
 The writing guidance adapts community observations from [English Wikipedia](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) and [Russian Wikipedia](https://ru.wikipedia.org/wiki/Википедия:Признаки_сгенерированности_текста). Code guidance is independent engineering advice. The experience workflow adapts ideas from [Harness²](https://arxiv.org/abs/2610.14224). See the [source mapping](skills/anti-ai-slop/references/sources.md), [Agent Skills standard](https://agentskills.io/), [official skill guide](https://learn.chatgpt.com/docs/build-skills) and [evaluation methodology](https://developers.openai.com/blog/eval-skills).
 

@@ -64,3 +64,5 @@ If a gate fails, repair it or explicitly disclose the remaining limitation. Do n
 ## Sources and scope
 
 See [Source mapping](references/sources.md) for the Wikipedia-derived editorial observations and the distinction between those observations and the original software-engineering guidance. Apply this skill alongside domain-specific instructions rather than replacing them.
+
+For changing documentation, conflicting references, version-sensitive APIs or skill maintenance, follow the [source precedence and refresh policy](references/sources.md) (Russian: [приоритет источников и обновление](references/sources.ru.md)). Read current installed references when relevant; do not silently apply unreviewed upstream changes, and disclose when current sources cannot be checked.

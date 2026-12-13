@@ -2,6 +2,12 @@
 
 [Русский](CHANGELOG.ru.md) | [Home](README.md)
 
+## 1.2.1 — 2026-12-13
+
+- Defined source precedence, version-aware documentation review, conflict handling and explicit source-refresh steps in both languages.
+- Added four manual evaluation scenarios for changed, conflicting, unavailable and mismatched references; model evaluation remains pending.
+- Linked the refresh policy from the entrypoint, Russian guide, README and contribution instructions. No automatic upstream rewriting or monitoring is enabled.
+
 ## 1.2.0 — 2026-12-13
 
 - Added a bilingual, evidence-based learning workflow inspired by Harness².
