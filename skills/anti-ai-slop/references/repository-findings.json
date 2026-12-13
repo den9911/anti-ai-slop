@@ -1,0 +1,260 @@
+{
+  "schema_version": 1,
+  "reviewed": "2026-12-13",
+  "records": [
+    {
+      "id": "F01",
+      "rule": "R01",
+      "repository": "den9911/daily-minute",
+      "commit": "684ef45f58cf8a936ce5f26f19ab7a77c882a833",
+      "path": "README.md",
+      "lines": [
+        64,
+        75
+      ],
+      "status": "observed",
+      "finding": {
+        "en": "Features and diagnostics appear after the repository footer.",
+        "ru": "Функции и диагностика описаны после финального блока ссылок."
+      },
+      "verification": "static_review",
+      "limit": {
+        "en": "Reorganize only after checking current facts; no revised README was tested.",
+        "ru": "Перестраивать после проверки фактов; исправленный README не проверялся."
+      },
+      "source_url": "https://github.com/den9911/daily-minute/blob/684ef45f58cf8a936ce5f26f19ab7a77c882a833/README.md#L64-L75"
+    },
+    {
+      "id": "F02",
+      "rule": "R02",
+      "repository": "den9911/daily-minute",
+      "commit": "684ef45f58cf8a936ce5f26f19ab7a77c882a833",
+      "path": "README.md",
+      "lines": [
+        23,
+        62
+      ],
+      "status": "observed",
+      "finding": {
+        "en": "The feature paragraph repeats the earlier list but adds game limitations.",
+        "ru": "Абзац повторяет список функций, но добавляет ограничения игры."
+      },
+      "verification": "static_review",
+      "limit": {
+        "en": "Preserve the unique limitations and history scope.",
+        "ru": "Сохранить уникальные ограничения и область хранения истории."
+      },
+      "source_url": "https://github.com/den9911/daily-minute/blob/684ef45f58cf8a936ce5f26f19ab7a77c882a833/README.md#L23-L62"
+    },
+    {
+      "id": "F03",
+      "rule": "R03",
+      "repository": "den9911/pixel-rooms",
+      "commit": "d9a7852b382d6c4dabcf9a49d25ca9a8c7aeec30",
+      "path": "README.ru.md",
+      "lines": [
+        79,
+        85
+      ],
+      "status": "observed",
+      "finding": {
+        "en": "An English undo/redo paragraph and mixed-language diagnostics appear in the Russian README.",
+        "ru": "В русском README есть английский абзац об отмене и смешанное описание диагностики."
+      },
+      "verification": "static_review",
+      "limit": {
+        "en": "Technical identifiers are not translation errors. No translation patch was tested.",
+        "ru": "Технические идентификаторы не являются ошибкой перевода. Правка не тестировалась."
+      },
+      "source_url": "https://github.com/den9911/pixel-rooms/blob/d9a7852b382d6c4dabcf9a49d25ca9a8c7aeec30/README.ru.md#L79-L85"
+    },
+    {
+      "id": "F04",
+      "rule": "R04",
+      "repository": "den9911/relay-room",
+      "commit": "1ee5b39dc8b2e527c6e9a81e4531b01fe7cb9a75",
+      "path": "ARCHITECTURE.md",
+      "lines": [
+        18,
+        22
+      ],
+      "status": "observed",
+      "finding": {
+        "en": "A completed persistence-port extraction is listed under remaining work.",
+        "ru": "Завершённое выделение порта хранения находится в разделе оставшихся работ."
+      },
+      "verification": "static_review",
+      "limit": {
+        "en": "Only the documented inconsistency was established; CI results were not checked.",
+        "ru": "Установлено только противоречие документации; результаты CI не проверены."
+      },
+      "source_url": "https://github.com/den9911/relay-room/blob/1ee5b39dc8b2e527c6e9a81e4531b01fe7cb9a75/ARCHITECTURE.md#L18-L22"
+    },
+    {
+      "id": "F05",
+      "rule": "R05",
+      "repository": "den9911/pixel-rooms",
+      "commit": "d9a7852b382d6c4dabcf9a49d25ca9a8c7aeec30",
+      "path": "server/index.mjs",
+      "lines": [
+        19,
+        51
+      ],
+      "status": "counterexample",
+      "finding": {
+        "en": "The live source uses minute.sqlite and minute_session in the house project. A generic rename would touch persistence and sessions.",
+        "ru": "Код проекта комнат использует minute.sqlite и minute_session; механическое переименование затронет хранение и сессии."
+      },
+      "verification": "static_review",
+      "limit": {
+        "en": "A legacy name is not proof of dead code. Any migration needs compatibility checks.",
+        "ru": "Старое имя не доказывает, что код не используется; миграция требует проверки совместимости."
+      },
+      "source_url": "https://github.com/den9911/pixel-rooms/blob/d9a7852b382d6c4dabcf9a49d25ca9a8c7aeec30/server/index.mjs#L19-L51"
+    },
+    {
+      "id": "F06",
+      "rule": "R05",
+      "repository": "den9911/pixel-rooms",
+      "commit": "d9a7852b382d6c4dabcf9a49d25ca9a8c7aeec30",
+      "path": "server/store.mjs",
+      "lines": [
+        10,
+        54
+      ],
+      "status": "observed",
+      "finding": {
+        "en": "Storage initializes tables and seed data from a broader shared application family.",
+        "ru": "Хранилище создаёт таблицы и начальные данные более широкой группы приложений."
+      },
+      "verification": "static_review",
+      "limit": {
+        "en": "Reachability and migration safety are unresolved; do not delete tables based on this observation.",
+        "ru": "Достижимость и безопасность миграции не проверены; не удалять таблицы только по этому наблюдению."
+      },
+      "source_url": "https://github.com/den9911/pixel-rooms/blob/d9a7852b382d6c4dabcf9a49d25ca9a8c7aeec30/server/store.mjs#L10-L54"
+    },
+    {
+      "id": "F07",
+      "rule": "R06",
+      "repository": "den9911/daily-minute",
+      "commit": "684ef45f58cf8a936ce5f26f19ab7a77c882a833",
+      "path": "ops/localize.mjs",
+      "lines": [
+        17,
+        42
+      ],
+      "status": "counterexample",
+      "finding": {
+        "en": "The project rebuilds localized output from public sources and a translation catalog.",
+        "ru": "Проект пересобирает локализованные файлы из исходников public и каталога переводов."
+      },
+      "verification": "static_review",
+      "limit": {
+        "en": "Do not edit generated locale copies independently; no build was run.",
+        "ru": "Не править локализованные копии независимо; сборка не запускалась."
+      },
+      "source_url": "https://github.com/den9911/daily-minute/blob/684ef45f58cf8a936ce5f26f19ab7a77c882a833/ops/localize.mjs#L17-L42"
+    },
+    {
+      "id": "F08",
+      "rule": "R07",
+      "repository": "google-research/harness2",
+      "commit": "6868817518876de8fd170c6a8354daca273b6191",
+      "path": "harness2/core/runmark.py",
+      "lines": [
+        125,
+        153
+      ],
+      "status": "reproduced",
+      "finding": {
+        "en": "Valid non-object JSON in a completion marker violates the reader contract and can crash resume checks.",
+        "ru": "Валидный JSON, не являющийся объектом, нарушает контракт чтения маркера и может аварийно завершить проверку возобновления."
+      },
+      "verification": "baseline_failed_candidate_passed",
+      "limit": {
+        "en": "The exact source blob was tested in isolation. Full upstream test suite and model-backed benchmarks were not run; upstream remains unchanged.",
+        "ru": "Точная копия файла проверена изолированно. Полный набор тестов и модельные бенчмарки не запускались; upstream не изменён."
+      },
+      "test": {
+        "source_blob": "afa1287ba597631ac4a7bb99e985ed19d18c04b4",
+        "python": "3.13.5",
+        "command": "python -m unittest discover -s tests -p test_runmark_invalid_marker.py -v",
+        "test_methods": 5,
+        "baseline_subtest_failures": 8,
+        "candidate_failures": 0,
+        "baseline_exit": 1,
+        "candidate_exit": 0,
+        "patch_apply_check": "passed",
+        "full_suite": "not_run"
+      },
+      "source_url": "https://github.com/google-research/harness2/blob/6868817518876de8fd170c6a8354daca273b6191/harness2/core/runmark.py#L125-L153"
+    },
+    {
+      "id": "F09",
+      "rule": "R08",
+      "repository": "den9911/relay-room",
+      "commit": "1ee5b39dc8b2e527c6e9a81e4531b01fe7cb9a75",
+      "path": "src/application/ports.rs",
+      "lines": [
+        10,
+        22
+      ],
+      "status": "counterexample",
+      "finding": {
+        "en": "The persistence abstraction expresses durable acknowledgement and uncertain commit outcomes.",
+        "ru": "Абстракция хранения выражает подтверждение надёжной записи и неопределённые исходы."
+      },
+      "verification": "static_review",
+      "limit": {
+        "en": "Do not remove the port or merge save outcomes solely to simplify appearance.",
+        "ru": "Не удалять порт и не объединять исходы сохранения только ради внешней простоты."
+      },
+      "source_url": "https://github.com/den9911/relay-room/blob/1ee5b39dc8b2e527c6e9a81e4531b01fe7cb9a75/src/application/ports.rs#L10-L22"
+    },
+    {
+      "id": "F10",
+      "rule": "R09",
+      "repository": "den9911/traceboard",
+      "commit": "d6f64b0a0fd330040611fd063788bbfedd1bdbff",
+      "path": "README.md",
+      "lines": [
+        7,
+        19
+      ],
+      "status": "counterexample",
+      "finding": {
+        "en": "The README distinguishes an illustration from an actual screenshot and discloses an unverified Telegram integration.",
+        "ru": "README отличает иллюстрацию от скриншота и сообщает о непроверенной интеграции Telegram."
+      },
+      "verification": "static_review",
+      "limit": {
+        "en": "Preserve these caveats until evidence changes; integration was not tested.",
+        "ru": "Сохранять оговорки до появления новых данных; интеграция не тестировалась."
+      },
+      "source_url": "https://github.com/den9911/traceboard/blob/d6f64b0a0fd330040611fd063788bbfedd1bdbff/README.md#L7-L19"
+    },
+    {
+      "id": "F11",
+      "rule": "R08",
+      "repository": "den9911/traceboard",
+      "commit": "d6f64b0a0fd330040611fd063788bbfedd1bdbff",
+      "path": "src/outbox.rs",
+      "lines": [
+        36,
+        85
+      ],
+      "status": "counterexample",
+      "finding": {
+        "en": "Outbox state distinguishes delivered, rate-limited, rejected and unknown outcomes and recovers interrupted attempts as uncertain.",
+        "ru": "Очередь различает доставку, лимит, отказ и неизвестный исход; прерванные попытки переходят в неопределённое состояние."
+      },
+      "verification": "static_review",
+      "limit": {
+        "en": "Do not simplify outcome handling without proving durable delivery semantics.",
+        "ru": "Не упрощать обработку исходов без проверки гарантий доставки."
+      },
+      "source_url": "https://github.com/den9911/traceboard/blob/d6f64b0a0fd330040611fd063788bbfedd1bdbff/src/outbox.rs#L36-L85"
+    }
+  ]
+}
