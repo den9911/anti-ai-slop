@@ -1,0 +1,6 @@
+interface:
+  display_name: "Anti-AI Slop"
+  short_description: "Natural prose and idiomatic code / Естественный текст и код"
+  default_prompt: "Apply Anti-AI Slop to this text or code. Preserve facts, behavior and required disclosures. Исправь содержательные ошибки и шаблонные формулировки; проверь результат."
+policy:
+  allow_implicit_invocation: true
