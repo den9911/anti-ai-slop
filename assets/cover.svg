@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">Anti-AI Slop</title>
+  <desc id="desc">An editorial diff: remove a vague claim and replace it with a concrete description.</desc>
+  <rect width="1200" height="320" rx="20" fill="#161c1b"/>
+  <path d="M52 50H1148M52 270H1148" stroke="#39453e"/>
+  <g font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="17" fill="#9eafa2">
+    <text x="52" y="34">EDITORIAL / ENGINEERING</text>
+    <text x="1148" y="34" text-anchor="end">EN + RU</text>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="52" y="136" font-size="67" font-weight="700" letter-spacing="-2" fill="#f2f1e8">Anti-AI Slop</text>
+    <text x="54" y="184" font-size="23" fill="#c4d2c5">Specific prose.</text>
+    <text x="54" y="216" font-size="23" fill="#c4d2c5">Maintainable code.</text>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="19">
+    <rect x="625" y="83" width="523" height="150" rx="9" fill="#202825" stroke="#39453e"/>
+    <path d="M625 125H1148M625 179H1148" stroke="#39453e"/>
+    <text x="647" y="110" fill="#9eafa2" font-size="15">README.md  /  illustrative edit</text>
+    <text x="647" y="159" fill="#e9b0a7">− A revolutionary solution.</text>
+    <text x="647" y="211" fill="#b7e0b4">+ Stores tasks in SQLite.</text>
+    <text x="52" y="298" font-size="16" fill="#9eafa2">den9911 / anti-ai-slop</text>
+    <text x="1148" y="298" text-anchor="end" font-size="16" fill="#9eafa2">Facts first. Verify behavior.</text>
+  </g>
+</svg>

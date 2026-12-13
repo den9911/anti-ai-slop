@@ -1,10 +1,26 @@
 # Anti-AI Slop
 
-[English](README.md) | [Русский](README.ru.md)
+![Anti-AI Slop — предметный текст, сопровождаемый код](assets/cover.svg)
+
+[![Validate skill](https://github.com/den9911/anti-ai-slop/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/den9911/anti-ai-slop/actions/workflows/validate.yml)
+
+[English](README.md) · **Русский**
+
+[Установка](#установка) · [Использование](#использование) · [Примеры до/после](skills/anti-ai-slop/references/examples.ru.md) · [Аудит репозиториев](evals/repository-audit.ru.md) · [Участие в проекте](CONTRIBUTING.ru.md)
 
 Скил для написания предметных текстов и сопровождаемого, идиоматичного кода. Сначала проверяет смысл и поведение, затем исправляет стилистику.
 
 Редакторские правила основаны на наблюдениях сообщества Википедии о сгенерированном тексте. Правила программирования разработаны отдельно. Ни те ни другие не доказывают авторство.
+
+## Примеры до и после
+
+| До | После, если подтверждается проектом |
+| --- | --- |
+| Инновационное решение для эффективной работы. | Локальный менеджер задач с экспортом CSV. |
+| Кеш значительно повышает производительность. | Кеш исключает повторное чтение из базы; задержка не измерялась. |
+| Improve overall stability. | `fix: retain selected theme after restart` |
+
+Это условные примеры, а не утверждения о продукте. При работе с кодом тот же подход требует сохранять интерфейсы, проверять крайние случаи и сообщать фактические результаты тестов.
 
 ## Область применения
 
@@ -22,13 +38,15 @@
 
 ### ChatGPT / Codex Desktop
 
-Импортируйте отдельный архив `skill.zip`, если клиент поддерживает импорт скилов. Из полного архива репозитория сначала соберите `dist/skill.zip` командой `python3 scripts/check_repository.py --package`. Не импортируйте ZIP всего репозитория как скил. Подробности для конкретного клиента: [официальная документация](https://learn.chatgpt.com/docs/build-skills).
+Откройте [последний успешный запуск проверки](https://github.com/den9911/anti-ai-slop/actions/workflows/validate.yml), скачайте артефакт **anti-ai-slop** (может потребоваться вход в GitHub), распакуйте внешний архив и импортируйте вложенный `skill.zip`, если клиент поддерживает импорт скилов. Из полного архива репозитория сначала соберите `dist/skill.zip` командой `python3 scripts/check_repository.py --package`. Не импортируйте ZIP всего репозитория как скил. Подробности для конкретного клиента: [официальная документация](https://learn.chatgpt.com/docs/build-skills).
 
 ### Codex CLI (macOS, Linux)
 
-Откройте корень полученного или опубликованного репозитория. Чтобы скил работал во всех проектах, создайте символическую ссылку:
+Клонируйте репозиторий и установите скил для всех проектов:
 
 ```sh
+git clone https://github.com/den9911/anti-ai-slop.git
+cd anti-ai-slop
 mkdir -p "$HOME/.agents/skills"
 test ! -e "$HOME/.agents/skills/anti-ai-slop" && \
   ln -s "$(pwd)/skills/anti-ai-slop" "$HOME/.agents/skills/anti-ai-slop"

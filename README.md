@@ -1,10 +1,26 @@
 # Anti-AI Slop
 
-[English](README.md) | [Русский](README.ru.md)
+![Anti-AI Slop — specific prose, maintainable code](assets/cover.svg)
+
+[![Validate skill](https://github.com/den9911/anti-ai-slop/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/den9911/anti-ai-slop/actions/workflows/validate.yml)
+
+**English** · [Русский](README.ru.md)
+
+[Install](#install) · [Usage](#usage) · [Before and after](skills/anti-ai-slop/references/examples.md) · [Repository audits](evals/repository-audit.md) · [Contributing](CONTRIBUTING.md)
 
 An agent skill for writing specific, natural prose and maintainable, idiomatic code. It reviews what the work says and does before changing how it looks.
 
 The editorial rules draw on Wikipedia's community-maintained observations about AI writing. The programming rules are independent engineering guidance. Neither set is a test of authorship.
+
+## See the difference
+
+| Before | After, when supported by the project |
+| --- | --- |
+| A powerful, seamless platform. | A local task manager that exports CSV. |
+| Significantly improves performance. | Avoids repeated database reads; latency has not been measured. |
+| Improve overall stability. | `fix: retain selected theme after restart` |
+
+These are illustrative edits, not claims about a product. For code, the same principle means preserving interfaces, checking edge cases and reporting actual test results.
 
 ## What it covers
 
@@ -22,13 +38,15 @@ Use the skill to create new work, revise an existing artifact or audit it withou
 
 ### ChatGPT / Codex desktop
 
-Use the single-skill `skill.zip` bundle with the skill import flow if available in your client. If you have the full repository archive instead, first create the skill bundle with `python3 scripts/check_repository.py --package` (output: `dist/skill.zip`). Do not import the full repository ZIP as a skill. Consult the [official skill guide](https://learn.chatgpt.com/docs/build-skills) for your client.
+Open the [latest successful validation run](https://github.com/den9911/anti-ai-slop/actions/workflows/validate.yml), download the **anti-ai-slop** artifact (GitHub login may be required), extract the outer archive and import the enclosed `skill.zip` if your client supports skill import. If you have the full repository archive instead, first create the skill bundle with `python3 scripts/check_repository.py --package` (output: `dist/skill.zip`). Do not import the full repository ZIP as a skill. Consult the [official skill guide](https://learn.chatgpt.com/docs/build-skills) for your client.
 
 ### Codex CLI (macOS, Linux)
 
-After publishing or obtaining the repository, open its root directory. Install the skill for all your repositories:
+Clone the repository and install the skill for all your repositories:
 
 ```sh
+git clone https://github.com/den9911/anti-ai-slop.git
+cd anti-ai-slop
 mkdir -p "$HOME/.agents/skills"
 test ! -e "$HOME/.agents/skills/anti-ai-slop" && \
   ln -s "$(pwd)/skills/anti-ai-slop" "$HOME/.agents/skills/anti-ai-slop"
@@ -134,7 +152,7 @@ python3 scripts/check_repository.py
 python3 scripts/check_repository.py --package
 ```
 
-The package contains exactly one installable skill. The GitHub Actions workflow runs the static check and package build on pushes and pull requests. These checks do not prove model behavior or evaluate real projects. Use the evaluation guide for that.
+The package contains exactly one installable skill. The GitHub Actions workflow runs the static check and package build on pushes and pull requests. Successful CI runs also publish the single-skill archive as a downloadable artifact. These checks do not prove model behavior or evaluate real projects. Use the evaluation guide for that.
 
 ## Sources and further reading
 
