@@ -1,166 +1,145 @@
+<div align="center">
+
+<img src="assets/cover.svg" alt="Anti-AI Slop: specific prose, maintainable code" width="100%">
+
 # Anti-AI Slop
 
-![Anti-AI Slop — specific prose, maintainable code](assets/cover.svg)
+**Write with substance. Ship code you can maintain.**
 
-[![Validate skill](https://github.com/den9911/anti-ai-slop/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/den9911/anti-ai-slop/actions/workflows/validate.yml)
+A bilingual agent skill for improving AI-assisted writing, documentation, and software.  
+Ground claims in evidence. Preserve project conventions. Verify what actually changed.
 
-**English** · [Русский](README.ru.md)
+[![Validation](https://github.com/den9911/anti-ai-slop/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/den9911/anti-ai-slop/actions/workflows/validate.yml)
+[![GitHub stars](https://img.shields.io/github/stars/den9911/anti-ai-slop?style=flat-square&color=527a60)](https://github.com/den9911/anti-ai-slop/stargazers)
 
-[Install](#install) · [Usage](#usage) · [Before and after](skills/anti-ai-slop/references/examples.md) · [Repository audits](evals/repository-audit.md) · [Contributing](CONTRIBUTING.md)
+[**Quick start**](#quick-start) · [Download skill](https://github.com/den9911/anti-ai-slop/actions/workflows/validate.yml) · [Documentation](docs/usage.md) · [Русский](README.ru.md)
 
-An agent skill for writing specific, natural prose and maintainable, idiomatic code. It reviews what the work says and does before changing how it looks.
+</div>
 
-The editorial rules draw on Wikipedia's community-maintained observations about AI writing. The programming rules are independent engineering guidance. Neither set is a test of authorship.
+---
 
-## See the difference
+## What changes
 
-| Before | After, when supported by the project |
-| --- | --- |
-| A powerful, seamless platform. | A local task manager that exports CSV. |
-| Significantly improves performance. | Avoids repeated database reads; latency has not been measured. |
-| Improve overall stability. | `fix: retain selected theme after restart` |
+A small edit should make the work clearer, not merely different. For example, when the feature is real:
 
-These are illustrative edits, not claims about a product. For code, the same principle means preserving interfaces, checking edge cases and reporting actual test results.
+```diff
+- Our innovative platform empowers users to streamline their workflow.
++ Create tasks locally and export them as CSV.
+```
 
-## What it covers
+```diff
+- This optimization significantly improves performance.
++ The cache avoids repeated database reads. Latency has not been measured.
+```
 
-| Area | Review focus |
-| --- | --- |
-| Articles and general prose | Evidence, attribution, clarity, tone, repetition and genre |
-| README and technical documentation | Real features, commands, limitations and accurate examples |
-| Rust, TypeScript and JavaScript | Domain naming, contracts, architecture, errors and tests |
-| HTML, CSS and UI copy | Accessibility, localization, existing design conventions and actual interactions |
-| Pull requests and commits | Concrete changes, scope and verified results |
+The same principle applies to code: name the domain operation, preserve its contract, handle errors, and test the behavior. See [more examples for prose, Rust and TypeScript](skills/anti-ai-slop/references/examples.md).
 
-Use the skill to create new work, revise an existing artifact or audit it without making changes. It preserves required attribution and AI-use disclosures; it does not promise to evade AI detectors or identify authorship.
+## One skill, three ways to use it
 
-## Install
+| Write | Revise | Audit |
+| :--- | :--- | :--- |
+| Create concrete text or idiomatic code from the actual requirements. | Remove repetition and unnecessary complexity without losing meaning or behavior. | Identify defects, cite evidence and propose a focused fix. No edits unless requested. |
 
-### ChatGPT / Codex desktop
+| Works with | What it reviews |
+| :--- | :--- |
+| **Writing and docs** | Unsupported claims, vague attribution, filler, accurate setup commands and limitations |
+| **Rust · TypeScript · JavaScript** | Domain names, abstractions, public contracts, error handling and tests |
+| **HTML · CSS · UI copy** | Accessibility, localization, design consistency and meaningful interactions |
+| **Git and PRs** | Specific commit messages, clear scope and actual verification |
 
-Open the [latest successful validation run](https://github.com/den9911/anti-ai-slop/actions/workflows/validate.yml), download the **anti-ai-slop** artifact (GitHub login may be required), extract the outer archive and import the enclosed `skill.zip` if your client supports skill import. If you have the full repository archive instead, first create the skill bundle with `python3 scripts/check_repository.py --package` (output: `dist/skill.zip`). Do not import the full repository ZIP as a skill. Consult the [official skill guide](https://learn.chatgpt.com/docs/build-skills) for your client.
+English and Russian use the same skill and share one evidence registry.
 
-### Codex CLI (macOS, Linux)
+## Quick start
 
-Clone the repository and install the skill for all your repositories:
+**Codex on macOS or Linux** — install once for all your projects:
 
 ```sh
 git clone https://github.com/den9911/anti-ai-slop.git
 cd anti-ai-slop
 mkdir -p "$HOME/.agents/skills"
-test ! -e "$HOME/.agents/skills/anti-ai-slop" && \
-  ln -s "$(pwd)/skills/anti-ai-slop" "$HOME/.agents/skills/anti-ai-slop"
+ln -s "$(pwd)/skills/anti-ai-slop" "$HOME/.agents/skills/anti-ai-slop"
 ```
 
-Keep the cloned directory in place. If that path already exists, inspect and update the previous installation rather than creating a duplicate. For an independent installation, extract the single-skill ZIP into `$HOME/.agents/skills` instead. For repository-specific installation, copy the skill folder into `.agents/skills` at that repository's root. Avoid installing multiple copies with the same name.
+Keep the cloned folder in place. If the destination already exists, inspect the existing installation first instead of creating another copy.
 
-### Codex CLI (Windows PowerShell)
+**Windows, project-local installation or ChatGPT:** see the [installation guide](docs/install.md). For clients that support ZIP import, open a successful [GitHub Actions run](https://github.com/den9911/anti-ai-slop/actions/workflows/validate.yml), download the **anti-ai-slop** artifact and extract the enclosed `skill.zip`. GitHub login may be required.
 
-From the repository root:
+## Try it
 
-```powershell
-$skills = Join-Path $HOME '.agents/skills'
-New-Item -ItemType Directory -Force $skills | Out-Null
-$target = Join-Path $skills 'anti-ai-slop'
-if (Test-Path $target) { throw 'Inspect the existing installation first.' }
-Copy-Item -Recurse 'skills/anti-ai-slop' $target
-```
-
-This copies the skill; repeat the installation after removing or safely backing up an older copy to update it. Restart Codex if the skill is not listed. See [local skill discovery](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills).
-
-## Usage
-
-In Codex, invoke the skill explicitly when the output matters:
+In Codex, invoke the skill explicitly:
 
 ```text
 $anti-ai-slop
-Review this README for unsupported claims, generic wording and inaccurate commands.
-Keep its language and verified facts. Return a focused diff.
+Review this README for vague claims and inaccurate instructions.
+Keep the verified facts and return a focused diff.
 ```
 
 ```text
 $anti-ai-slop
-Refactor the selected Rust module. Preserve public interfaces, existing error
-handling and behavior. Run the relevant project checks; report what actually ran.
+Refactor this Rust module. Preserve public interfaces and error handling.
+Run the relevant checks and report their actual results.
 ```
 
-Russian prompts work with the same installation:
+For recurring use, add a short instruction to your project's existing `AGENTS.md`:
 
 ```text
-$anti-ai-slop
-Проверь код и README. Убери шаблонные формулировки и лишние абстракции.
-Сохрани контракты, проверь сборку и укажи непроверенные изменения.
+Apply anti-ai-slop when writing or revising code, documentation or UI copy.
+Follow repository conventions, preserve contracts and report verification.
 ```
 
-The bilingual skill description also supports implicit selection. That selection is model-dependent; use an explicit mention when you need the workflow on every task. For repeated project use, add an instruction to an existing `AGENTS.md`:
+This instruction does not install the skill. Automatic selection depends on the client and model; explicit invocation is more reliable. [Usage guide →](docs/usage.md)
+
+## Learning from real code
+
+The improvement workflow draws on [Harness²](https://github.com/google-research/harness2/tree/6868817518876de8fd170c6a8354daca273b6191):
 
 ```text
-When writing or revising code, documentation or UI copy, apply anti-ai-slop.
-Follow repository conventions, preserve contracts and report actual verification.
+Baseline → Propose → Probe → Accept → Record evidence
 ```
 
-An `AGENTS.md` instruction does not install a missing skill. In ChatGPT, use the skill selector (`@`) where supported.
+| First audit | Evidence |
+| :--- | :--- |
+| 5 public repositories | Selected files inspected at pinned commits |
+| 11 bilingual records | Observations, counterexamples and one reproduced defect |
+| 9 review rules | Conditional guidance, not automatic rewrites |
+| 20 evaluation scenarios | Defined for manual model comparisons; not yet executed |
 
-## How the review works
+In Harness², a valid JSON value with the wrong shape could break resume checks. A minimal patch was verified in isolation against a failing baseline. Upstream was not modified; the full upstream suite and model A/B evaluations remain unrun.
 
-1. Identify requirements, language, audience, established facts and repository contracts.
-2. Inspect relevant material and fix substantive errors before editing style.
-3. Apply the writing or code guidance in the appropriate language.
-4. Verify meaning, scope, attribution, behavior and the actual check results.
-5. Return the requested artifact, focused patch or audit findings; disclose unresolved limitations.
+[Read the audit](evals/repository-audit.md) · [Learning workflow](skills/anti-ai-slop/references/learning.md) · [Evidence registry](skills/anti-ai-slop/references/repository-findings.json)
 
-Example: replacing a vague performance claim with a description of a cache and a note that latency has not been measured is useful. Inventing a faster benchmark is not.
+## Documentation
 
-## Learn from real repositories
+| Start here | Go deeper |
+| :--- | :--- |
+| [Install & update](docs/install.md) | [Skill instructions](skills/anti-ai-slop/SKILL.md) |
+| [Usage & integration](docs/usage.md) | [Writing rules](skills/anti-ai-slop/references/prose.md) |
+| [Before / after examples](skills/anti-ai-slop/references/examples.md) | [Engineering rules](skills/anti-ai-slop/references/code.md) |
+| [Evaluation cases](evals/README.md) | [Source mapping](skills/anti-ai-slop/references/sources.md) |
+| [Contributing](CONTRIBUTING.md) | [Changelog](CHANGELOG.md) |
 
-The optional learning mode follows a bounded evidence cycle inspired by Harness²: propose, probe, accept and reflect. It records confirmed observations, counterexamples and reproduced defects without classifying authorship. Updates to the skill require an explicit maintenance request, bilingual rules and regression cases.
-
-```text
-$anti-ai-slop
-Audit the repository at a pinned commit. Reproduce one concrete defect,
-propose a minimal fix, run regression checks, and record a transferable lesson.
-Update this skill's evidence registry only if requested.
-```
-
-The [first repository audit](evals/repository-audit.md) covers selected files in five repositories, with one reproduced and fixed regression in Harness². The other findings are static observations or counterexamples. No model-wide A/B results or full upstream suite are claimed.
-
-## Repository map
-
-| Path | Contents |
-| --- | --- |
-| [skills/anti-ai-slop/SKILL.md](skills/anti-ai-slop/SKILL.md) | Single discovery entrypoint and core instructions |
-| [Russian guide](skills/anti-ai-slop/references/guide.ru.md) | Complete Russian workflow |
-| [Prose EN](skills/anti-ai-slop/references/prose.md) / [RU](skills/anti-ai-slop/references/prose.ru.md) | Editorial rules |
-| [Code EN](skills/anti-ai-slop/references/code.md) / [RU](skills/anti-ai-slop/references/code.ru.md) | Engineering rules |
-| [Examples EN](skills/anti-ai-slop/references/examples.md) / [RU](skills/anti-ai-slop/references/examples.ru.md) | Original before/after examples |
-| [Sources EN](skills/anti-ai-slop/references/sources.md) / [RU](skills/anti-ai-slop/references/sources.ru.md) | Research mapping and scope |
-| [Learning EN](skills/anti-ai-slop/references/learning.md) / [RU](skills/anti-ai-slop/references/learning.ru.md) | Bounded evidence-driven refinement and nine review rules |
-| [Evidence registry](skills/anti-ai-slop/references/repository-findings.json) | Eleven bilingual records with pinned sources and verification status |
-| [Repository audit EN](evals/repository-audit.md) / [RU](evals/repository-audit.ru.md) | Real repository findings and isolated regression results |
-| [Usage guide EN](docs/usage.md) / [RU](docs/usage.ru.md) | Modes, language, integration and troubleshooting |
-| [Evaluation EN](evals/README.md) / [RU](evals/README.ru.md) | Manual behavioral regression cases |
-| [Contributing](CONTRIBUTING.md) / [RU](CONTRIBUTING.ru.md) | Maintenance and translation policy |
-| [Changelog](CHANGELOG.md) / [RU](CHANGELOG.ru.md) | Version history |
+All guidance is available in [Russian](README.ru.md) as well.
 
 ## Validate and package
 
-Python 3.10+ and its standard library are enough to check repository structure, required language pairs, skill metadata and relative Markdown links. Run:
-
 ```sh
 python3 -m unittest discover -s scripts -p "test_*.py"
-python3 scripts/check_repository.py
 python3 scripts/check_repository.py --package
 ```
 
-The package contains exactly one installable skill. The GitHub Actions workflow runs the static check and package build on pushes and pull requests. Successful CI runs also publish the single-skill archive as a downloadable artifact. These checks do not prove model behavior or evaluate real projects. Use the evaluation guide for that.
+Requires Python 3.10+. CI validates the repository, tests the metadata validator and builds `dist/skill.zip`. These checks do not establish model quality. See [behavioral evaluations](evals/README.md).
 
-## Sources and further reading
+## Sources and scope
 
-- [Википедия:Признаки сгенерированности текста](https://ru.wikipedia.org/wiki/Википедия:Признаки_сгенерированности_текста)
-- [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)
-- [OpenAI: Build skills](https://learn.chatgpt.com/docs/build-skills)
-- [Harness²: Recursive Agent Harnessing for an Open World](https://github.com/google-research/harness2/tree/6868817518876de8fd170c6a8354daca273b6191)
-- [Agent Skills standard](https://agentskills.io/)
-- [OpenAI: Testing Agent Skills Systematically with Evals](https://developers.openai.com/blog/eval-skills)
+The writing guidance adapts community observations from [English Wikipedia](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) and [Russian Wikipedia](https://ru.wikipedia.org/wiki/Википедия:Признаки_сгенерированности_текста). Code guidance is independent engineering advice. The experience workflow adapts ideas from [Harness²](https://arxiv.org/abs/2610.14224). See the [source mapping](skills/anti-ai-slop/references/sources.md), [Agent Skills standard](https://agentskills.io/), [official skill guide](https://learn.chatgpt.com/docs/build-skills) and [evaluation methodology](https://developers.openai.com/blog/eval-skills).
 
-See the source mapping for the boundary between Wikipedia observations and original engineering rules. No Wikipedia examples or article passages are reproduced. The repository owner has not yet selected a distribution license; do not assume public visibility grants reuse rights.
+This is a quality-focused skill, not an authorship detector or a way to bypass disclosure requirements. Distribution licensing has not yet been selected by the repository owner.
+
+---
+
+<div align="center">
+
+**Have a real example worth improving?**  
+[Share a reproducible case](https://github.com/den9911/anti-ai-slop/issues) · [Star the repository](https://github.com/den9911/anti-ai-slop/stargazers) · [den9911](https://github.com/den9911)
+
+</div>
