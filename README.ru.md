@@ -34,6 +34,16 @@
 
 Для кода действует тот же принцип: осмысленные имена, сохранение контрактов, обработка ошибок и проверка поведения. [Больше примеров текста, Rust и TypeScript](skills/anti-ai-slop/references/examples.ru.md).
 
+**Код:** если контракт функции допускает `dict | None`, после разбора JSON нужно проверять и его форму:
+
+```diff
+- return json.loads(raw)
++ value = json.loads(raw)
++ return value if isinstance(value, dict) else None
+```
+
+Упрощённый фрагмент из [аудита Harness²](evals/repository-audit.ru.md). В реальной правке сохраняется обработка ошибок чтения и разбора.
+
 ## Один скил — три режима
 
 | Создание | Редактирование | Аудит |
@@ -57,7 +67,9 @@
 git clone https://github.com/den9911/anti-ai-slop.git
 cd anti-ai-slop
 mkdir -p "$HOME/.agents/skills"
-ln -s "$(pwd)/skills/anti-ai-slop" "$HOME/.agents/skills/anti-ai-slop"
+target="$HOME/.agents/skills/anti-ai-slop"
+test ! -e "$target" && test ! -L "$target" && \
+  ln -s "$(pwd)/skills/anti-ai-slop" "$target"
 ```
 
 Не перемещайте каталог клона. Если путь установки существует, сначала проверьте прежнюю копию.

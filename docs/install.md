@@ -16,8 +16,9 @@ Clone the repository and install the skill for all your repositories:
 git clone https://github.com/den9911/anti-ai-slop.git
 cd anti-ai-slop
 mkdir -p "$HOME/.agents/skills"
-test ! -e "$HOME/.agents/skills/anti-ai-slop" && \
-  ln -s "$(pwd)/skills/anti-ai-slop" "$HOME/.agents/skills/anti-ai-slop"
+target="$HOME/.agents/skills/anti-ai-slop"
+test ! -e "$target" && test ! -L "$target" && \
+  ln -s "$(pwd)/skills/anti-ai-slop" "$target"
 ```
 
 Keep the cloned directory in place. If that path already exists, inspect and update the previous installation rather than creating a duplicate. For an independent installation, extract the single-skill ZIP into `$HOME/.agents/skills` instead. For repository-specific installation, copy the skill folder into `.agents/skills` at that repository's root. Avoid installing multiple copies with the same name.

@@ -34,6 +34,16 @@ A small edit should make the work clearer, not merely different. For example, wh
 
 The same principle applies to code: name the domain operation, preserve its contract, handle errors, and test the behavior. See [more examples for prose, Rust and TypeScript](skills/anti-ai-slop/references/examples.md).
 
+**Code:** when the reader's contract is `dict | None`, parsing JSON is not enough; validate the decoded shape:
+
+```diff
+- return json.loads(raw)
++ value = json.loads(raw)
++ return value if isinstance(value, dict) else None
+```
+
+A simplified excerpt from the [Harness² audit](evals/repository-audit.md). The actual patch preserves file-read and parse-error handling.
+
 ## One skill, three ways to use it
 
 | Write | Revise | Audit |
@@ -57,7 +67,9 @@ English and Russian use the same skill and share one evidence registry.
 git clone https://github.com/den9911/anti-ai-slop.git
 cd anti-ai-slop
 mkdir -p "$HOME/.agents/skills"
-ln -s "$(pwd)/skills/anti-ai-slop" "$HOME/.agents/skills/anti-ai-slop"
+target="$HOME/.agents/skills/anti-ai-slop"
+test ! -e "$target" && test ! -L "$target" && \
+  ln -s "$(pwd)/skills/anti-ai-slop" "$target"
 ```
 
 Keep the cloned folder in place. If the destination already exists, inspect the existing installation first instead of creating another copy.

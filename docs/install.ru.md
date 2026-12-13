@@ -16,8 +16,9 @@
 git clone https://github.com/den9911/anti-ai-slop.git
 cd anti-ai-slop
 mkdir -p "$HOME/.agents/skills"
-test ! -e "$HOME/.agents/skills/anti-ai-slop" && \
-  ln -s "$(pwd)/skills/anti-ai-slop" "$HOME/.agents/skills/anti-ai-slop"
+target="$HOME/.agents/skills/anti-ai-slop"
+test ! -e "$target" && test ! -L "$target" && \
+  ln -s "$(pwd)/skills/anti-ai-slop" "$target"
 ```
 
 Не перемещайте каталог репозитория, на который указывает ссылка. Если путь уже существует, сначала проверьте прежнюю установку. Для независимой установки распакуйте отдельный `skill.zip` в `$HOME/.agents/skills`. Для одного проекта скопируйте папку скила в `.agents/skills` в его корне. Не устанавливайте несколько копий с одинаковым именем.
